@@ -38,7 +38,7 @@
       font-weight: 600;
     }
     .download-help { margin-top: 16px; font-size: 14px; color: var(--ink-2); }
-    #wechat-help { margin: 0 0 16px; }
+    #wechat-help, #xiaomi-help { margin: 0 0 16px; }
   </style>
 </head>
 <body>
@@ -46,8 +46,8 @@
     <img class="app-icon" src="icon.png" width="64" height="64" alt="">
     <h1>下载我记</h1>
     <p class="download-help" id="wechat-help" hidden>想使用手机自带的应用商店，请从微信右上角选择「在浏览器打开」。</p>
+    <p class="download-help" id="xiaomi-help" hidden>请打开小米应用商店，搜索「我记」。</p>
     <ul id="stores" class="stores" aria-label="选择应用商店">
-      <li data-store="xiaomi" data-native-market hidden><a href="intent://details?id=life.mememo.app#Intent;scheme=market;package=com.xiaomi.market;S.browser_fallback_url=https%3A%2F%2Fwww.mememo.com.cn%2Fdownload.html%23store-help;end">小米应用商店</a></li>
       <li data-store="oppo" data-native-market hidden><a href="intent://details?id=life.mememo.app#Intent;scheme=market;package=com.heytap.market;S.browser_fallback_url=https%3A%2F%2Fwww.mememo.com.cn%2Fdownload.html%23store-help;end">OPPO 软件商店</a></li>
       <li data-store="vivo" data-native-market hidden><a href="intent://details?id=life.mememo.app#Intent;scheme=market;package=com.bbk.appstore;S.browser_fallback_url=https%3A%2F%2Fwww.mememo.com.cn%2Fdownload.html%23store-help;end">vivo 应用商店</a></li>
       <li data-store="honor" data-native-market hidden><a href="honormarket://details?id=life.mememo.app">荣耀应用市场</a></li>
@@ -94,19 +94,31 @@
       if (!/Android/i.test(userAgent)) return;
 
       stores.querySelector('[data-store="ios"]').hidden = true;
-      if (/MicroMessenger/i.test(userAgent)) {
-        document.getElementById('wechat-help').hidden = false;
+      const inWeChat = /MicroMessenger/i.test(userAgent);
+      const wechatHelp = document.getElementById('wechat-help');
+      if (inWeChat) {
+        wechatHelp.hidden = false;
         recommend('yingyongbao');
-        return;
+      } else {
+        stores.querySelectorAll('[data-native-market]').forEach(item => { item.hidden = false; });
       }
 
-      stores.querySelectorAll('[data-native-market]').forEach(item => { item.hidden = false; });
+      function recommendAndroidStore(store) {
+        if (store === 'xiaomi') {
+          wechatHelp.hidden = true;
+          document.getElementById('xiaomi-help').hidden = false;
+          document.getElementById('store-help').hidden = true;
+        } else if (!inWeChat) {
+          recommend(store);
+        }
+      }
+
       const fromUserAgent = brandStore(userAgent);
       if (fromUserAgent) {
-        recommend(fromUserAgent);
+        recommendAndroidStore(fromUserAgent);
       } else if (navigator.userAgentData?.getHighEntropyValues) {
         navigator.userAgentData.getHighEntropyValues(['model'])
-          .then(({ model }) => recommend(brandStore(model || '')))
+          .then(({ model }) => recommendAndroidStore(brandStore(model || '')))
           .catch(() => {});
       }
     })();
