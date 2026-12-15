@@ -76,6 +76,9 @@ PAGE_RENAME = {
     "support-zh.html": "support.html",
 }
 
+DOWNLOAD_PAGE = "download.html"
+CONTENT_PAGES = ["index.html", *PAGE_RENAME.values(), DOWNLOAD_PAGE]
+
 SITE_CN = "https://www.mememo.com.cn"
 
 ICON_VERSION = "2"
@@ -565,7 +568,7 @@ def write_sitemap() -> None:
 
     内地站是简体单语，不需要 hreflang。
     """
-    pages = ["index.html", *PAGE_RENAME.values()]
+    pages = CONTENT_PAGES
     urls = "\n".join(
         f"  <url>\n"
         f"    <loc>{SITE_CN}/{'' if p == 'index.html' else p}</loc>\n"
@@ -674,7 +677,7 @@ def verify() -> list[str]:
         problems.append("仍残留 Cloudflare 脚本")
     if "navigator.language" in index:
         problems.append("语言自动切换未移除（会白屏）")
-    for page in ["index.html", *PAGE_RENAME.values()]:
+    for page in CONTENT_PAGES:
         html = (DIST / page).read_text(encoding="utf-8")
         if ICP_WEBSITE not in html:
             problems.append(f"{page} 缺少网站备案号")
@@ -699,7 +702,7 @@ def verify() -> list[str]:
 
     # sitemap 漏页是静默的：搜索引擎只是少抓一页，没有任何报错。
     sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
-    for page in ["index.html", *PAGE_RENAME.values()]:
+    for page in CONTENT_PAGES:
         loc = f"{SITE_CN}/" if page == "index.html" else f"{SITE_CN}/{page}"
         if f"<loc>{loc}</loc>" not in sitemap:
             problems.append(f"{page} 不在 sitemap 里")
@@ -719,7 +722,7 @@ def verify() -> list[str]:
     # 告诉搜索引擎"本页是别人的副本，别收录我"——而这个站存在的全部理由
     # 就是被百度收录。源文件的 canonical 指向 mememo.life，靠 set_canonical()
     # 改写；漏改一页不会有任何症状，只会在几周后表现为该页从索引里消失。
-    for page in ["index.html", *PAGE_RENAME.values()]:
+    for page in CONTENT_PAGES:
         page_soup = BeautifulSoup((DIST / page).read_text(encoding="utf-8"), "html.parser")
         link = page_soup.find("link", rel="canonical")
         want = f"{SITE_CN}/" if page == "index.html" else f"{SITE_CN}/{page}"
@@ -757,7 +760,7 @@ def verify() -> list[str]:
             problems.append(
                 f"国际站 sitemap 已过期，缺 {stale}（跑 python3 build_sitemap.py）"
             )
-    for page in ["index.html", *PAGE_RENAME.values()]:
+    for page in CONTENT_PAGES:
         html = (DIST / page).read_text(encoding="utf-8")
         for domain in BLOCKED_IN_CN:
             if f"//{domain}" in html or f".{domain}/" in html:
@@ -765,11 +768,13 @@ def verify() -> list[str]:
 
     # 每个被引用的本地文件都要真的存在（死链在浏览器里才暴露，构建时先挡掉）
     local_refs = set()
-    for page in ["index.html", *PAGE_RENAME.values()]:
+    for page in CONTENT_PAGES:
         page_soup = BeautifulSoup((DIST / page).read_text(encoding="utf-8"), "html.parser")
         for attr in ("href", "src", "data-src"):
             for el in page_soup.select(f"[{attr}]"):
                 ref = el[attr].split("#")[0].split("?")[0]
+                if page == DOWNLOAD_PAGE and attr == "href" and ref in ("intent://details", "honormarket://details"):
+                    continue
                 if ref and not re.match(r"^(https?:|mailto:|tel:|data:|/)", ref):
                     local_refs.add(ref)
     for ref in sorted(local_refs):
@@ -777,7 +782,7 @@ def verify() -> list[str]:
             problems.append(f"引用了不存在的文件：{ref}")
     note(f"本地引用自检：{len(local_refs)} 个路径")
 
-    for page in PAGE_RENAME.values():
+    for page in CONTENT_PAGES:
         if not (DIST / page).exists():
             problems.append(f"缺少页面：{page}")
 
@@ -789,7 +794,7 @@ def verify() -> list[str]:
         with Image.open(ico) as im:
             if len(getattr(im, "ico", im).sizes()) < 2:
                 problems.append("favicon.ico 不是多尺寸（部分环境不认单尺寸 ico）")
-    for page in ["index.html", *PAGE_RENAME.values()]:
+    for page in CONTENT_PAGES:
         page_soup = BeautifulSoup((DIST / page).read_text(encoding="utf-8"), "html.parser")
         if not page_soup.select('link[rel~="icon"]'):
             problems.append(f"{page} 没有声明站点图标")
@@ -804,6 +809,7 @@ def main() -> int:
     build_page(ROOT / "index.html", "index.html")
     for src_name, dest_name in PAGE_RENAME.items():
         build_page(ROOT / src_name, dest_name)
+    build_page(ROOT / "cn" / "extras" / DOWNLOAD_PAGE, DOWNLOAD_PAGE)
     copy_assets()
     write_sitemap()
 
