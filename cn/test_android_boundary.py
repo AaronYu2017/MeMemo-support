@@ -76,7 +76,7 @@ class AndroidBoundaryTests(unittest.TestCase):
         )
         self.assertTrue(android_residue("faq.html", str(soup)))
         set_mainland_android_faq(soup)
-        answer = "中国大陆安卓版即将上线。"
+        answer = "中国大陆安卓版已上线（小米、华为、OPPO、vivo、荣耀、应用宝、三星应用商店均可下载）。"
         self.assertEqual(soup.select_one(".faq-a").get_text(strip=True), answer)
         self.assertEqual(json.loads(soup.script.string)["mainEntity"][0]["acceptedAnswer"]["text"], answer)
         self.assertEqual(android_residue("faq.html", str(soup)), [])

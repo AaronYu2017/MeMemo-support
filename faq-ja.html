@@ -140,7 +140,7 @@
    "name": "データを読み込めますか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "現在は未対応です。Android 版と合わせて対応する予定です。"
+    "text": "対応しています。「設定」から完全な JSON バックアップを書き出し、別の端末（iOS と Android の間を含む）に読み込んで復元できます。同じ日付に既存の記録がある場合は、読み込み前に重複内容をプレビューして確認できるため、勝手に上書きされることはありません。"
    }
   },
   {
@@ -180,7 +180,7 @@
    "name": "Android 版はありますか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Google Play 版は配信中です。中国本土向けの Android 版は近日公開予定です。"
+    "text": "はい。Google Play 版と中国本土向け Android 版（主要な中国アプリストア）のどちらも配信中です。"
    }
   },
   {
@@ -193,10 +193,10 @@
   },
   {
    "@type": "Question",
-   "name": "iOS と Android のデータは共有できますか？",
+   "name": "iOS と Android の間でデータを移行できますか？",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "「片方で書き出し、もう片方で読み込む」という形を予定しており、読み込み機能は Android 版と同時に対応します。両プラットフォーム間のリアルタイム同期は行いません。それには私たちがサーバーを用意して内容をお預かりする必要があり、ユーザーのデータに触れないという原則に反するためです。"
+    "text": "はい。「片方で JSON バックアップを書き出し、もう片方で読み込む」ことで、iOS と Android の双方向移行に対応しています（iOS 1.11.0 / Android 1.1.0 以降が必要）。両プラットフォーム間の自動リアルタイム同期は行わず、それぞれ各プラットフォーム独自の同期方式を使用します。"
    }
   },
   {
@@ -371,7 +371,7 @@
   </details>
   <details class="faq-item" id="faq-import">
     <summary>データを読み込めますか？</summary>
-    <div class="faq-a">現在は未対応です。Android 版と合わせて対応する予定です。</div>
+    <div class="faq-a">対応しています。「設定」から完全な JSON バックアップを書き出し、別の端末（iOS と Android の間を含む）に読み込んで復元できます。同じ日付に既存の記録がある場合は、読み込み前に重複内容をプレビューして確認できるため、勝手に上書きされることはありません。</div>
   </details>
   <details class="faq-item" id="faq-delete">
     <summary>利用をやめる場合、データを完全に削除するには？</summary>
@@ -395,15 +395,15 @@
   </details>
   <details class="faq-item" id="faq-android">
     <summary>Android 版はありますか？</summary>
-    <div class="faq-a">Google Play 版は配信中です。中国本土向けの Android 版は近日公開予定です。</div>
+    <div class="faq-a">はい。Google Play 版と中国本土向け Android 版（主要な中国アプリストア）のどちらも配信中です。</div>
   </details>
   <details class="faq-item" id="faq-harmony">
     <summary>HarmonyOS 版はありますか？</summary>
     <div class="faq-a">現時点ではありません。</div>
   </details>
   <details class="faq-item" id="faq-cross-platform">
-    <summary>iOS と Android のデータは共有できますか？</summary>
-    <div class="faq-a">「片方で書き出し、もう片方で読み込む」という形を予定しており、読み込み機能は Android 版と同時に対応します。両プラットフォーム間のリアルタイム同期は行いません。それには私たちがサーバーを用意して内容をお預かりする必要があり、ユーザーのデータに触れないという原則に反するためです。</div>
+    <summary>iOS と Android の間でデータを移行できますか？</summary>
+    <div class="faq-a">はい。「片方で JSON バックアップを書き出し、もう片方で読み込む」ことで、iOS と Android の双方向移行に対応しています（iOS 1.11.0 / Android 1.1.0 以降が必要）。両プラットフォーム間の自動リアルタイム同期は行わず、それぞれ各プラットフォーム独自の同期方式を使用します。</div>
   </details>
   <details class="faq-item" id="faq-languages">
     <summary>対応言語は？</summary>

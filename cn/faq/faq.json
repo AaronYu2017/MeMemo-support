@@ -255,11 +255,11 @@
             "ko": "데이터를 가져올 수 있나요?"
           },
           "a": {
-            "zh": "目前还不支持，计划和安卓版一起做。",
-            "zh-Hant": "目前還不支援，計畫和 Android 版一起做。",
-            "en": "Not yet. Import is planned alongside the Android version.",
-            "ja": "現在は未対応です。Android 版と合わせて対応する予定です。",
-            "ko": "아직 지원하지 않습니다. Android 버전과 함께 준비하고 있습니다."
+            "zh": "支持。在「设置」中可以导出完整的 JSON 备份文件，并在另一台设备（包括 iOS 与安卓之间）导入恢复。如果同一日期已有记录，导入前会预览冲突并由你确认，不会悄悄覆盖。",
+            "zh-Hant": "支援。在「設定」中可以匯出完整的 JSON 備份檔案，並在另一台裝置（包含 iOS 與 Android 之間）匯入還原。如果同一日期已有記錄，匯入前會預覽衝突並由你確認，不會悄悄覆蓋。",
+            "en": "Yes. In Settings, you can export a full JSON backup and import it on another device—including between iOS and Android. If records already exist for the same dates, MeMemo previews any overlaps for your confirmation before importing.",
+            "ja": "対応しています。「設定」から完全な JSON バックアップを書き出し、別の端末（iOS と Android の間を含む）に読み込んで復元できます。同じ日付に既存の記録がある場合は、読み込み前に重複内容をプレビューして確認できるため、勝手に上書きされることはありません。",
+            "ko": "네, 지원합니다. 설정에서 전체 JSON 백업을 내보낸 뒤 다른 기기(iOS와 Android 간 포함)로 가져와 복원할 수 있습니다. 같은 날짜에 기존 기록이 있으면 가져오기 전에 겹치는 항목을 미리 보여주고 확인을 받으므로 임의로 덮어쓰지 않습니다."
           }
         },
         {
@@ -352,11 +352,11 @@
             "ko": "Android 버전이 있나요?"
           },
           "a": {
-            "zh": "Google Play 版已上线。中国大陆安卓版即将上线。",
-            "zh-Hant": "Google Play 版已上線。中國大陸 Android 版即將上線。",
-            "en": "The Google Play version is available now. Android for mainland China is coming soon.",
-            "ja": "Google Play 版は配信中です。中国本土向けの Android 版は近日公開予定です。",
-            "ko": "Google Play 버전을 이용할 수 있습니다. 중국 본토용 Android 버전은 출시 예정입니다."
+            "zh": "有。Google Play 版与中国大陆安卓版（小米、华为、OPPO、vivo、荣耀、应用宝、三星应用商店）均已上线。",
+            "zh-Hant": "有。Google Play 版與中國大陸 Android 版（小米、華為、OPPO、vivo、榮耀、應用寶、三星應用商店）均已上線。",
+            "en": "Yes. Both the Google Play version and the mainland China Android version (available on major Chinese app stores) are live now.",
+            "ja": "はい。Google Play 版と中国本土向け Android 版（主要な中国アプリストア）のどちらも配信中です。",
+            "ko": "네. Google Play 버전과 중국 본토용 Android 버전(주요 중국 앱 스토어) 모두 출시되었습니다."
           }
         },
         {
@@ -379,18 +379,18 @@
         {
           "id": "cross-platform",
           "q": {
-            "zh": "以后 iOS 和安卓的数据能互通吗？",
-            "zh-Hant": "以後 iOS 和 Android 的資料能互通嗎？",
-            "en": "Will iOS and Android share data?",
-            "ja": "iOS と Android のデータは共有できますか？",
-            "ko": "iOS와 Android 데이터가 서로 연동되나요?"
+            "zh": "iOS 和安卓的数据能互通吗？",
+            "zh-Hant": "iOS 和 Android 的資料能互通嗎？",
+            "en": "Can I move data between iOS and Android?",
+            "ja": "iOS と Android の間でデータを移行できますか？",
+            "ko": "iOS와 Android 간에 데이터를 옮길 수 있나요?"
           },
           "a": {
-            "zh": "计划通过「一端导出、另一端导入」实现，导入功能会随安卓版一起做。两个平台之间不会做实时同步，因为那需要我们自己搭服务器保存你的内容，与我记不碰用户数据的原则冲突。",
-            "zh-Hant": "計畫透過「一端匯出、另一端匯入」實現，匯入功能會隨 Android 版一起做。兩個平台之間不會做即時同步，因為那需要我們自己架伺服器保存你的內容，與我記不碰使用者資料的原則衝突。",
-            "en": "The plan is to export on one side and import on the other, with import arriving alongside the Android version. There will be no live sync between the two platforms, because that would require us to run a server holding your writing, which goes against the principle of never touching your data.",
-            "ja": "「片方で書き出し、もう片方で読み込む」という形を予定しており、読み込み機能は Android 版と同時に対応します。両プラットフォーム間のリアルタイム同期は行いません。それには私たちがサーバーを用意して内容をお預かりする必要があり、ユーザーのデータに触れないという原則に反するためです。",
-            "ko": "한쪽에서 내보내고 다른 쪽에서 가져오는 방식으로 준비하고 있으며, 가져오기 기능은 Android 버전과 함께 제공됩니다. 두 플랫폼 간 실시간 동기화는 하지 않습니다. 그러려면 저희가 서버를 두고 내용을 보관해야 하는데, 사용자 데이터를 만지지 않는다는 원칙에 어긋나기 때문입니다."
+            "zh": "支持通过「一端导出 JSON 备份、另一端导入」实现 iOS 与安卓之间的双向迁移（需更新至 iOS 1.11.0 / 安卓 1.1.0 及以上）。两个平台之间不做自动实时同步，iOS 与安卓各自使用本平台的同步方式。",
+            "zh-Hant": "支援透過「一端匯出 JSON 備份、另一端匯入」實現 iOS 與 Android 之間的雙向移轉（需更新至 iOS 1.11.0 / Android 1.1.0 及以上）。兩個平台之間不做自動即時同步，iOS 與 Android 各自使用本平台的同步方式。",
+            "en": "Yes. You can move data in either direction by exporting a JSON backup on one device and importing it on the other (requires iOS 1.11.0+ and Android 1.1.0+). There is no automatic live sync between the two platforms; iOS and Android each use their own sync service.",
+            "ja": "はい。「片方で JSON バックアップを書き出し、もう片方で読み込む」ことで、iOS と Android の双方向移行に対応しています（iOS 1.11.0 / Android 1.1.0 以降が必要）。両プラットフォーム間の自動リアルタイム同期は行わず、それぞれ各プラットフォーム独自の同期方式を使用します。",
+            "ko": "네. 한쪽 기기에서 JSON 백업을 내보내고 다른 쪽 기기에서 가져오는 방식으로 iOS와 Android 간 양방향 이전을 지원합니다(iOS 1.11.0 / Android 1.1.0 이상 필요). 두 플랫폼 간 자동 실시간 동기화는 지원하지 않으며, iOS와 Android는 각 플랫폼의 동기화 방식을 사용합니다."
           }
         },
         {

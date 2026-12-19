@@ -169,7 +169,7 @@ def strip_android(soup: BeautifulSoup) -> None:
                 note("同步移除 FAQ 结构化数据中的安卓问答")
 
 
-MAINLAND_ANDROID_NOTICE = "中国大陆安卓版即将上线"
+MAINLAND_ANDROID_NOTICE = "中国大陆安卓版已上线（小米、华为、OPPO、vivo、荣耀、应用宝、三星应用商店均可下载）"
 COMING_SOON_NOTICES = ("安卓版即将上线", "Android 版即將上線", "Android coming soon",
                        "Android 版は近日公開", "Android 버전 출시 예정")
 
